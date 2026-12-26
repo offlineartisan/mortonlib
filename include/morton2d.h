@@ -28,6 +28,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include <cstdint>
 #include <array>
 #include <algorithm>
+#include <ostream>
 #include <assert.h>
 #include <immintrin.h>
 
@@ -35,7 +36,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 BMI2(Bit Manipulation Instruction Set 2) is a special set of instructions available for intel core i5, i7(since Haswell architecture) and Xeon E3.
 Some instructions are not available for Microsoft Visual Studio older than 2013.
 */
-#if _MSC_VER
+#if defined(_MSC_VER) || defined(__BMI2__)
 #define USE_BMI2
 #endif
 
